@@ -1,0 +1,29 @@
+name: Validate portfolio
+on:
+  push:
+    branches: [develop]
+  pull_request:
+    branches: [main, develop]
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '8.0.x'
+      - run: dotnet restore
+      - run: dotnet build -c Release --no-restore
+      - run: dotnet publish -c Release --no-restore -o publish
+      - name: Check published UI dependencies
+        run: |
+          test -f publish/wwwroot/index.html
+          test ! -d publish/wwwroot/_content/MudBlazor
+          test ! -d publish/wwwroot/css/bootstrap
+          test ! -d publish/wwwroot/css/open-iconic
+          if find publish/wwwroot -iname '*mudblazor*' | grep -q .; then
+            echo "MudBlazor remains in published output"
+            exit 1
+          fi

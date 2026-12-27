@@ -1,49 +1,38 @@
-# Curriculum Vitae built with C# .NET and Blazor WASM, and the help of ChatGPT (MVP) 
+# Curriculum Vitae — Blazor WebAssembly
 
+Personal CV and engineering portfolio, built with C# and standalone Blazor WebAssembly.
 
-## Description
+- Production: https://olevezinho.github.io/curriculum-vitae/
+- V2 development is isolated on the develop branch.
 
-This is my resume. It was made with the goal of exploring Blazor Web Assembly and its capabilities, and it's hosted on github pages.
+## Development
 
-- Medium articles: 
-    - https://medium.com/@lfilipecosta3/c-convert-your-resume-to-html-with-blazor-wasm-and-chatgpt-cb32c2eb5115
-    - https://medium.com/@lfilipecosta3/c-converting-a-resume-to-html-with-blazor-wasm-and-chatgpt-pt-2-bdf7d0ea36e9
+Requires the .NET 8 SDK for this initial refactor; the .NET 10 upgrade is tracked separately in #29.
 
-- Link for the project: https://olevezinho.github.io/curriculum-vitae/
-
-
-## Getting Started
-
-### Dependencies
-
-* .NET 8
-* MudBlazor ~ 6.19.1
-
-### Installing
-
-* Get this project:
-```
-git clone https://github.com/olevezinho/curriculum-vitae.git
+```sh
+dotnet restore
+dotnet run
+dotnet publish -c Release -o release
 ```
 
-### Executing program
+The application uses native HTML, CSS and first-party Razor components. No third-party UI package is needed. The existing GitHub Pages deployment remains the production mechanism.
 
-* Build the project:
-```
-cd curriculum-vitae
-dotnet build
-```
+- Portfolio content: Data/PortfolioData.cs
+- Reusable components: Components/
+- Theme tokens: wwwroot/css/tokens.css
+- Application styles: wwwroot/css/app.css
 
-## Author
-
-Contributor: [@olevezinhho](https://x.com/olevezinho)
+The original HTML template under Templates/ is historical and not used by the running application.
 
 ## License
 
-This project is licensed under the MIT License - see the LICENSE.md file for details
+MIT — see LICENSE.md.
+
+## Original project articles
+
+- https://medium.com/@lfilipecosta3/c-convert-your-resume-to-html-with-blazor-wasm-and-chatgpt-cb32c2eb5115
+- https://medium.com/@lfilipecosta3/c-converting-a-resume-to-html-with-blazor-wasm-and-chatgpt-pt-2-bdf7d0ea36e9
 
 ## Acknowledgments
 
-Inspiration, code snippets, etc.
-* [.NET Conf 2022](https://www.youtube.com/watch?v=SCJu7YPNtdQ)
-* [Chat GPT](https://openai.com/chatgpt/)
+The original CV was developed with the help of ChatGPT and .NET Conf 2022 inspiration.

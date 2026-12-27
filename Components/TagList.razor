@@ -1,0 +1,14 @@
+@if (Items.Length > 0)
+{
+    <ul class="tag-list" aria-label="@Label">
+        @foreach (var item in Items)
+        {
+            <li>@item</li>
+        }
+    </ul>
+}
+
+@code {
+    [Parameter, EditorRequired] public string[] Items { get; set; } = [];
+    [Parameter] public string Label { get; set; } = "Technologies and skills";
+}
