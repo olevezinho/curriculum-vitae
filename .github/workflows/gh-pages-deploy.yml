@@ -11,17 +11,17 @@ jobs:
     runs-on: ubuntu-latest
     steps:
     # uses GitHub's checkout action to checkout code from the main branch
-    - uses: actions/checkout@v2
+    - uses: actions/checkout@v4
 
-    # sets up .NET Core SDK 8.0.100
+    # sets up .NET Core SDK 10.0.x
     - name: Setup .NET Core SDK
-      uses: actions/setup-dotnet@v1
+      uses: actions/setup-dotnet@v4
       with:
         dotnet-version: 8.0.100
 
     # publishes Blazor project to the release-folder
     - name: Publish .NET Core project
-      run: dotnet publish -c Release -o release --nologo
+      run: dotnet publish CurriculumVitae.csproj -c Release -o release --nologo
 
     # changes the base-tag in index.html from '/' to 'curriculum-vitae' to match GitHub Pages repository subdirectory
     - name: Change base-tage in index.html from / to curriculum-vitae

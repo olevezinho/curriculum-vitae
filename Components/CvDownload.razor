@@ -1,0 +1,44 @@
+@using CurriculumVitae.Services
+@using Port992.Pdf
+@using Microsoft.JSInterop
+@inject IHtmlToPdfConverter Converter
+@inject IJSRuntime JS
+@inject ILogger<CvDownload> Logger
+
+<button type="button" class="button button-primary cv-download" @onclick="DownloadAsync" disabled="@busy" aria-busy="@(busy ? "true" : "false")">
+    @(busy ? "Generating PDF…" : "Download CV (PDF)")
+</button>
+@if (status is not null)
+{
+    <p class="cv-download-status" role="status">@status</p>
+}
+
+@code {
+    private bool busy;
+    private string? status;
+
+    private async Task DownloadAsync()
+    {
+        if (busy) return;
+        busy = true;
+        status = "Generating your CV locally. This may take a moment.";
+        try
+        {
+            // Yield to the browser so progress is visible before PDF layout blocks the UI.
+            await Task.Delay(50);
+            var pdf = await Converter.ConvertAsync(CvHtmlTemplate.Render());
+            await using var module = await JS.InvokeAsync<IJSObjectReference>("import", "./js/cv-download.js");
+            await module.InvokeVoidAsync("downloadPdf", "Luis-Filipe-Costa-Brochado-CV.pdf", pdf);
+            status = "Your PDF is ready.";
+        }
+        catch (Exception exception)
+        {
+            Logger.LogError(exception, "CV PDF generation failed.");
+            status = "Unable to generate the PDF. Please try again.";
+        }
+        finally
+        {
+            busy = false;
+        }
+    }
+}

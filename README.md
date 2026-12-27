@@ -7,12 +7,12 @@ Personal CV and engineering portfolio, built with C# and standalone Blazor WebAs
 
 ## Development
 
-Requires the .NET 8 SDK for this initial refactor; the .NET 10 upgrade is tracked separately in #29.
+Requires the .NET 10 SDK.
 
 ```sh
-dotnet restore
-dotnet run
-dotnet publish -c Release -o release
+dotnet restore CurriculumVitae.csproj
+dotnet run --project CurriculumVitae.csproj
+dotnet publish CurriculumVitae.csproj -c Release -o release
 ```
 
 The application uses native HTML, CSS and first-party Razor components. No third-party UI package is needed. The existing GitHub Pages deployment remains the production mechanism.
@@ -23,6 +23,20 @@ The application uses native HTML, CSS and first-party Razor components. No third
 - Application styles: wwwroot/css/app.css
 
 The original HTML template under Templates/ is historical and not used by the running application.
+
+## Client-side PDF export
+
+The Download CV button renders the current PortfolioData as a self-contained HTML document, then converts it to PDF with PeachPDF 0.10.2 in the existing browser WebAssembly runtime. No server, print dialog or pre-generated PDF is used.
+
+- `src/Pdf.Abstractions`: dependency-free .NET Standard 2.0 conversion contract.
+- `src/Pdf.Peach`: .NET 10 adapter with no Blazor dependency; reusable in other .NET apps.
+- `Services/BrowserPdfConverter.cs`: downloads same-origin font files only when requested.
+- `Services/CvHtmlTemplate.cs`: CV-specific, HTML-encoded A4 template.
+- `wwwroot/js/cv-download.js`: browser download only; PDF bytes are generated in C#.
+
+Font assets are Liberation Sans WOFF 1.0 from the PeachPDF v0.10.2 repository, distributed with their OFL notice. The renderer is BSD-3-Clause; see `wwwroot/licenses/` for accompanying notices. Portions of the font engine are based on the work of the FreeType Project (https://www.freetype.org/). All rights reserved.
+
+The export runs on the browser UI thread; complex documents can briefly block interaction. The renderer assemblies are initially bundled with the app; lazy-loading them is a follow-up optimization. HTML must be self-contained (inline CSS and data URI resources); this example does not enable remote resource fetching or script execution.
 
 ## License
 

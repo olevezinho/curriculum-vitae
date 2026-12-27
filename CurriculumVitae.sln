@@ -5,12 +5,24 @@ VisualStudioVersion = 17.6.33712.159
 MinimumVisualStudioVersion = 10.0.40219.1
 Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "CurriculumVitae", "CurriculumVitae.csproj", "{55C27BE8-E668-4891-825E-86287B09EEEE}"
 EndProject
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "Pdf.Abstractions", "src\Pdf.Abstractions\Pdf.Abstractions.csproj", "{E523198B-1F65-4EE8-90A4-10C6D9B76D41}"
+EndProject
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "Pdf.Peach", "src\Pdf.Peach\Pdf.Peach.csproj", "{6FFC2635-8BE6-4549-8E04-FB2F708206D5}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
 		Release|Any CPU = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{E523198B-1F65-4EE8-90A4-10C6D9B76D41}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{E523198B-1F65-4EE8-90A4-10C6D9B76D41}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{E523198B-1F65-4EE8-90A4-10C6D9B76D41}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{E523198B-1F65-4EE8-90A4-10C6D9B76D41}.Release|Any CPU.Build.0 = Release|Any CPU
+		{6FFC2635-8BE6-4549-8E04-FB2F708206D5}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{6FFC2635-8BE6-4549-8E04-FB2F708206D5}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{6FFC2635-8BE6-4549-8E04-FB2F708206D5}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{6FFC2635-8BE6-4549-8E04-FB2F708206D5}.Release|Any CPU.Build.0 = Release|Any CPU
 		{55C27BE8-E668-4891-825E-86287B09EEEE}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
 		{55C27BE8-E668-4891-825E-86287B09EEEE}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{55C27BE8-E668-4891-825E-86287B09EEEE}.Release|Any CPU.ActiveCfg = Release|Any CPU
