@@ -29,7 +29,8 @@ public static class CvHtmlTemplate
             </style></head><body>
             """);
         html.Append("<h1>").Append(E(PortfolioData.Name)).Append("</h1>")
-            .Append("<p class=\"role\">Senior Software Developer</p>")
+            .Append("<p class=\"role\">").Append(E(PortfolioData.Role)).Append("</p>")
+            .Append("<p>").Append(E(PortfolioData.Intro)).Append("</p>")
             .Append("<p class=\"contact\">").Append(Link("mailto:" + PortfolioData.Email, PortfolioData.Email))
             .Append(" · ").Append(Link(PortfolioData.LinkedIn, "LinkedIn"))
             .Append(" · ").Append(Link(PortfolioData.GitHub, "GitHub"))

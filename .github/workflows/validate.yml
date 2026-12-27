@@ -40,3 +40,13 @@ jobs:
           grep -F 'Luís Filipe Costa Brochado' /tmp/cv-export.txt
           grep -F 'LetsGetChecked' /tmp/cv-export.txt
           grep -F 'Volunteering' /tmp/cv-export.txt
+          grep -F 'Angular' /tmp/cv-export.txt
+          grep -F 'Terraform' /tmp/cv-export.txt
+          grep -F 'Fuze Health' /tmp/cv-export.txt
+      - name: Validate SEO without JavaScript and at the deployment subpath
+        run: |
+          mkdir -p /tmp/cv-site/curriculum-vitae
+          cp -a publish/wwwroot/. /tmp/cv-site/curriculum-vitae/
+          sed -i 's|<base href="/" />|<base href="/curriculum-vitae/" />|' /tmp/cv-site/curriculum-vitae/index.html
+          python3 -m http.server 8766 --directory /tmp/cv-site > /tmp/seo-server.log 2>&1 &
+          node tests/seo.mjs

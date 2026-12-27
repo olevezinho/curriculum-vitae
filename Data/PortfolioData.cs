@@ -10,19 +10,26 @@ public sealed record PortfolioEntry(
 public static class PortfolioData
 {
     public const string Name = "Luís Filipe Costa Brochado";
+    public const string Role = "Senior Software Developer";
+    public const string SiteUrl = "https://olevezinho.github.io/curriculum-vitae/";
+    public const string Headline = "Full-stack engineering · .NET, Angular & cloud";
+    public const string Intro = "Full-stack software development with .NET and Angular, distributed systems and cloud-native infrastructure. Passionate about reliable software, continuous delivery and thoughtful engineering.";
+    public const string About = "I enjoy cross-platform development, object-oriented programming and continuous delivery. I value clear communication, collaboration and continuous learning.";
+    public const string SeoTitle = Name + " | Senior .NET & Angular Software Developer";
+    public const string SeoDescription = "Luís Filipe Costa Brochado — Senior Software Developer specialising in full-stack .NET and Angular development, AWS, distributed systems and cloud-native infrastructure.";
     public const string Email = "lfilipecosta3@gmail.com";
     public const string LinkedIn = "https://www.linkedin.com/in/luis-filipe-costa-brochado-62b63bb7/";
     public const string GitHub = "https://github.com/olevezinho";
     public const string Linktree = "https://linktr.ee/luiscostabrochado";
 
-    public static readonly string[] CoreSkills = [".NET", "C#", "AWS", "Docker", "Kubernetes", "Kafka", "CI/CD", "Domain-driven design", "Event sourcing", "Test-driven development"];
+    public static readonly string[] CoreSkills = [".NET", "C#", "Angular", "AWS", "Terraform", "Docker", "Kubernetes", "Kafka", "CI/CD", "Domain-driven design", "Event sourcing", "Test-driven development"];
 
     public static readonly PortfolioEntry[] Experience =
     [
-        new("LetsGetChecked", "February 2022 – Present",
-            "Agile software development, automation, REST API and microservices development, CI/CD, legacy code refactoring and migration, and DevOps.",
+        new("Fuze Health / LetsGetChecked", "February 2022 – Present",
+            "Full-stack development with .NET and Angular, REST APIs and microservices, infrastructure as code with Terraform, CI/CD, legacy code modernisation, DevOps and AI-assisted development workflows.",
             ["Senior Software Developer · January 2025 – Present", "Mid Software Developer · January 2023 – December 2024", "Junior Software Developer · February 2022 – December 2022"],
-            [".NET", "AWS", "SQL Server", "Docker", "PowerShell", "Jenkins", "Kafka", "GitHub Actions", "Kubernetes", "Helm"]),
+            [".NET", "Angular", "AWS", "Terraform", "SQL Server", "Docker", "PowerShell", "Jenkins", "Kafka", "GitHub Actions", "Kubernetes", "Helm", "Kiro", "GitHub Copilot", "AI-assisted development"]),
         new("Merkle DACH / Isobar Switzerland", "July 2020 – February 2022",
             "Software development, database administration, automation, REST API and microservices development.",
             ["Junior Software Developer – Consultant"], [".NET", "Azure", "SQL Server", "Docker", "PowerShell"]),

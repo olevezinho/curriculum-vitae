@@ -12,4 +12,7 @@
     <ProjectReference Include="src/Pdf.Abstractions/Pdf.Abstractions.csproj" />
     <ProjectReference Include="src/Pdf.Peach/Pdf.Peach.csproj" />
   </ItemGroup>
+  <Target Name="GenerateIndexablePortfolio" AfterTargets="Publish">
+    <Exec Command="dotnet run --project &quot;$(MSBuildProjectDirectory)/src/Portfolio.StaticSite/Portfolio.StaticSite.csproj&quot; --configuration $(Configuration) -- &quot;$([System.IO.Path]::Combine('$(PublishDir)', 'wwwroot'))&quot;" WorkingDirectory="$(MSBuildProjectDirectory)" />
+  </Target>
 </Project>

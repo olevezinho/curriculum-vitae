@@ -24,6 +24,14 @@ The application uses native HTML, CSS and first-party Razor components. No third
 
 The original HTML template under Templates/ is historical and not used by the running application.
 
+## Search engine optimisation
+
+Release publishing runs the dependency-free .NET 10 static-site generator in `src/Portfolio.StaticSite`.
+It reads the same `PortfolioData.cs` used by Blazor and PDF export, creates a complete visible
+HTML CV in the published index, and emits canonical, Open Graph, Twitter and ProfilePage/Person JSON-LD metadata, sitemap.xml and a genuine 404 page. Blazor replaces the initial static markup after startup; the PDF remains client-side.
+
+The static renderer shares content and styles with the Razor UI, but its HTML structure is maintained separately. Update both if changing the layout. GitHub Pages serves the site at the repository subpath; the deployment rewrites the base href. Submit the production sitemap in Google Search Console after deployment. A robots.txt file under a project subpath is not authoritative for the host, so this site relies on the page-level robots directive and sitemap instead.
+
 ## Client-side PDF export
 
 The Download CV button renders the current PortfolioData as a self-contained HTML document, then converts it to PDF with PeachPDF 0.10.2 in the existing browser WebAssembly runtime. No server, print dialog or pre-generated PDF is used.

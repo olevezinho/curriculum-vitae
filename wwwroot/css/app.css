@@ -148,3 +148,9 @@ h1 { font-size: clamp(2.4rem, 4.65vw, 4.5rem); font-weight: 790; max-width: 16ch
 .cv-download { cursor: pointer; font-family: inherit; }
 .cv-download:disabled { cursor: wait; opacity: .7; }
 .cv-download-status { flex-basis: 100%; color: var(--muted); font-size: .9rem; }
+
+/* Static first paint uses the same progress indicator without blocking the CV. */
+.static-pdf { gap: .45rem; opacity: .8; }
+.static-pdf .loading-progress { width: 1.15rem; height: 1.15rem; margin: 0; flex: none; }
+.static-pdf .loading-progress circle { stroke: #315a55; }
+.static-pdf .loading-progress circle:last-child { stroke: #0c2622; }
