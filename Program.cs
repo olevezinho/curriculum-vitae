@@ -11,7 +11,7 @@ internal class Program
     {
         var builder = WebAssemblyHostBuilder.CreateDefault(args);
         builder.RootComponents.RegisterForJavaScript<App>("portfolio");
-        builder.RootComponents.RegisterForJavaScript<CvDownload>("cv-download");
+        builder.RootComponents.RegisterForJavaScript<CvDownload>("cv-download", "portfolioRendererReady");
 
         builder.Services.AddScoped(sp => new HttpClient { BaseAddress = new Uri(builder.HostEnvironment.BaseAddress) });
         builder.Services.AddScoped<IHtmlToPdfConverter, BrowserPdfConverter>();

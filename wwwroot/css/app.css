@@ -154,5 +154,5 @@ h1 { font-size: clamp(2.4rem, 4.65vw, 4.5rem); font-weight: 790; max-width: 16ch
 #pdf-trigger { gap: .45rem; }
 #pdf-trigger .loading-progress { display: none; width: 1.15rem; height: 1.15rem; margin: 0; flex: none; }
 #pdf-trigger[aria-busy="true"] .loading-progress { display: block; }
-#pdf-trigger .loading-progress circle { stroke: #315a55; }
+#pdf-trigger .loading-progress circle { stroke: #315a55; stroke-width: 2px; }
 #pdf-trigger .loading-progress circle:last-child { stroke: #0c2622; }

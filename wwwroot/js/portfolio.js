@@ -1,7 +1,16 @@
 // The published page is static. Start the entire .NET runtime only on export.
 let startup;
 function startBlazor() {
-    return startup ??= new Promise((resolve, reject) => {
+    if (startup) return startup;
+
+    // Blazor.start() can resolve before the .NET renderer attaches its JS interop.
+    // The registered component initializer signals when dynamic roots are available.
+    let timeout;
+    const ready = new Promise((resolve, reject) => {
+        window.portfolioRendererReady = () => resolve();
+        timeout = setTimeout(() => reject(new Error('The PDF renderer did not start in time.')), 90000);
+    });
+    const boot = new Promise((resolve, reject) => {
         const script = document.createElement('script');
         script.setAttribute('autostart', 'false');
         script.src = new URL('_framework/blazor.webassembly.js', document.baseURI).href;
@@ -9,6 +18,8 @@ function startBlazor() {
         script.onerror = () => reject(new Error('Could not load Blazor.'));
         document.body.append(script);
     }).then(() => window.Blazor.start());
+    startup = Promise.all([boot, ready]).finally(() => clearTimeout(timeout));
+    return startup;
 }
 
 const trigger = document.getElementById('pdf-trigger');
