@@ -1,6 +1,8 @@
-FROM mcr.microsoft.com/dotnet/sdk:8.0 AS build
+FROM mcr.microsoft.com/dotnet/sdk:10.0 AS build
 WORKDIR /src
 COPY CurriculumVitae.csproj .
+COPY src/Pdf.Abstractions/Pdf.Abstractions.csproj src/Pdf.Abstractions/
+COPY src/Pdf.Peach/Pdf.Peach.csproj src/Pdf.Peach/
 RUN dotnet restore CurriculumVitae.csproj
 COPY . .
 RUN dotnet build CurriculumVitae.csproj -c Release -o /app/build

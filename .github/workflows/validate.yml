@@ -1,0 +1,52 @@
+name: Validate portfolio
+on:
+  push:
+    branches: [develop]
+  pull_request:
+    branches: [main, develop]
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '10.0.x'
+      - run: dotnet restore CurriculumVitae.csproj
+      - run: dotnet build CurriculumVitae.csproj -c Release --no-restore
+      - run: dotnet publish CurriculumVitae.csproj -c Release --no-restore -o publish
+      - name: Check published UI dependencies
+        run: |
+          test -f publish/wwwroot/index.html
+          test ! -d publish/wwwroot/_content/MudBlazor
+          test ! -d publish/wwwroot/css/bootstrap
+          test ! -d publish/wwwroot/css/open-iconic
+          if find publish/wwwroot -iname '*mudblazor*' | grep -q .; then
+            echo "MudBlazor remains in published output"
+            exit 1
+          fi
+      - name: Test real browser PDF download
+        run: |
+          npm install --no-save --no-package-lock playwright
+          npx playwright install --with-deps chromium
+          sudo apt-get update -qq
+          sudo apt-get install -y poppler-utils
+          python3 -m http.server 8765 --directory publish/wwwroot > /tmp/cv-server.log 2>&1 &
+          node tests/pdf-export.mjs
+          pdfinfo /tmp/cv-export.pdf
+          pdftotext /tmp/cv-export.pdf /tmp/cv-export.txt
+          grep -F 'Luís Filipe Costa Brochado' /tmp/cv-export.txt
+          grep -F 'LetsGetChecked' /tmp/cv-export.txt
+          grep -F 'Volunteering' /tmp/cv-export.txt
+          grep -F 'Angular' /tmp/cv-export.txt
+          grep -F 'Terraform' /tmp/cv-export.txt
+          grep -F 'Fuze Health' /tmp/cv-export.txt
+      - name: Validate SEO without JavaScript and at the deployment subpath
+        run: |
+          mkdir -p /tmp/cv-site/curriculum-vitae
+          cp -a publish/wwwroot/. /tmp/cv-site/curriculum-vitae/
+          sed -i 's|<base href="/" />|<base href="/curriculum-vitae/" />|' /tmp/cv-site/curriculum-vitae/index.html
+          python3 -m http.server 8766 --directory /tmp/cv-site > /tmp/seo-server.log 2>&1 &
+          node tests/seo.mjs

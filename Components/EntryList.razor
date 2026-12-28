@@ -1,0 +1,34 @@
+<section class="section" id="@Id" aria-labelledby="@HeadingId">
+    <div class="section-header">
+        <h2 id="@HeadingId">@Title</h2>
+    </div>
+    <div class="entry-list">
+        @foreach (var entry in Items)
+        {
+            <article class="entry">
+                <p class="entry-period">@entry.Period</p>
+                <div class="entry-content">
+                    <h3>@entry.Title</h3>
+                    @if (entry.Details.Length > 0)
+                    {
+                        <ul class="entry-roles">
+                            @foreach (var detail in entry.Details)
+                            {
+                                <li>@detail</li>
+                            }
+                        </ul>
+                    }
+                    <p class="entry-description">@entry.Description</p>
+                    <TagList Items="@entry.Tags" />
+                </div>
+            </article>
+        }
+    </div>
+</section>
+
+@code {
+    [Parameter, EditorRequired] public string Id { get; set; } = "";
+    [Parameter, EditorRequired] public string Title { get; set; } = "";
+    [Parameter, EditorRequired] public PortfolioEntry[] Items { get; set; } = [];
+    private string HeadingId => $"{Id}-heading";
+}

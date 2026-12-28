@@ -11,29 +11,21 @@ jobs:
     runs-on: ubuntu-latest
     steps:
     # uses GitHub's checkout action to checkout code from the main branch
-    - uses: actions/checkout@v2
+    - uses: actions/checkout@v4
 
-    # sets up .NET Core SDK 8.0.100
+    # sets up .NET Core SDK 10.0.x
     - name: Setup .NET Core SDK
-      uses: actions/setup-dotnet@v1
+      uses: actions/setup-dotnet@v4
       with:
-        dotnet-version: 8.0.100
-
-    # changes the base-image-path in CustomPage.razor from '/curriculum-vitae/' to '../curriculum-vitae/' to match base blazor template
-    - name: Change base-image-path in CustomPage.razor from /curriculum-vitae to ../../curriculum-vitae
-      run: sed -i 's/\/curriculum-vitae/\/curriculum-vitae\/curriculum-vitae/g' Pages/CustomPage.razor
+        dotnet-version: '10.0.x'
 
     # publishes Blazor project to the release-folder
     - name: Publish .NET Core project
-      run: dotnet publish -c Release -o release --nologo
+      run: dotnet publish CurriculumVitae.csproj -c Release -o release --nologo
 
     # changes the base-tag in index.html from '/' to 'curriculum-vitae' to match GitHub Pages repository subdirectory
     - name: Change base-tage in index.html from / to curriculum-vitae
       run: sed -i 's/<base href="\/" \/>/<base href="\/curriculum-vitae\/" \/>/g' release/wwwroot/index.html
-
-    # copy index.html to 404.html to serve the same file when a file is not found
-    - name: copy index.html to 404.html
-      run: cp release/wwwroot/index.html release/wwwroot/404.html
 
     # add .nojekyll file to tell GitHub pages not to treat this as a Jekyll project. (Allow files and folders starting with an underscore)
     - name: Add .nojekyll file

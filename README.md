@@ -1,49 +1,60 @@
-# Curriculum Vitae built with C# .NET and Blazor WASM, and the help of ChatGPT (MVP) 
+# Curriculum Vitae — Blazor WebAssembly
 
+Personal CV and engineering portfolio, built with C# and standalone Blazor WebAssembly.
 
-## Description
+- Production: https://olevezinho.github.io/curriculum-vitae/
+- V2 development is isolated on the develop branch.
 
-This is my resume. It was made with the goal of exploring Blazor Web Assembly and its capabilities, and it's hosted on github pages.
+## Development
 
-- Medium articles: 
-    - https://medium.com/@lfilipecosta3/c-convert-your-resume-to-html-with-blazor-wasm-and-chatgpt-cb32c2eb5115
-    - https://medium.com/@lfilipecosta3/c-converting-a-resume-to-html-with-blazor-wasm-and-chatgpt-pt-2-bdf7d0ea36e9
+Requires the .NET 10 SDK.
 
-- Link for the project: https://olevezinho.github.io/curriculum-vitae/
-
-
-## Getting Started
-
-### Dependencies
-
-* .NET 8
-* MudBlazor ~ 6.19.1
-
-### Installing
-
-* Get this project:
-```
-git clone https://github.com/olevezinho/curriculum-vitae.git
+```sh
+dotnet restore CurriculumVitae.csproj
+dotnet run --project CurriculumVitae.csproj
+dotnet publish CurriculumVitae.csproj -c Release -o release
 ```
 
-### Executing program
+The application uses native HTML, CSS and first-party Razor components. No third-party UI package is needed. The existing GitHub Pages deployment remains the production mechanism.
 
-* Build the project:
-```
-cd curriculum-vitae
-dotnet build
-```
+- Portfolio content: Data/PortfolioData.cs
+- Reusable components: Components/
+- Theme tokens: wwwroot/css/tokens.css
+- Application styles: wwwroot/css/app.css
 
-## Author
+The original HTML template under Templates/ is historical and not used by the running application.
 
-Contributor: [@olevezinhho](https://x.com/olevezinho)
+## Search engine optimisation
+
+Release publishing runs the dependency-free .NET 10 static-site generator in `src/Portfolio.StaticSite`.
+It reads the same `PortfolioData.cs` used by Blazor and PDF export, creates a complete visible
+HTML CV in the published index, and emits canonical, Open Graph, Twitter and ProfilePage/Person JSON-LD metadata, sitemap.xml and a genuine 404 page. Blazor replaces the initial static markup after startup; the PDF remains client-side.
+
+The static renderer shares content and styles with the Razor UI, but its HTML structure is maintained separately. Update both if changing the layout. GitHub Pages serves the site at the repository subpath; the deployment rewrites the base href. Submit the production sitemap in Google Search Console after deployment. A robots.txt file under a project subpath is not authoritative for the host, so this site relies on the page-level robots directive and sitemap instead.
+
+## Client-side PDF export
+
+The Download CV button renders the current PortfolioData as a self-contained HTML document, then converts it to PDF with PeachPDF 0.10.2 in the existing browser WebAssembly runtime. No server, print dialog or pre-generated PDF is used.
+
+- `src/Pdf.Abstractions`: dependency-free .NET Standard 2.0 conversion contract.
+- `src/Pdf.Peach`: .NET 10 adapter with no Blazor dependency; reusable in other .NET apps.
+- `Services/BrowserPdfConverter.cs`: downloads same-origin font files only when requested.
+- `Services/CvHtmlTemplate.cs`: CV-specific, HTML-encoded A4 template.
+- `wwwroot/js/cv-download.js`: browser download only; PDF bytes are generated in C#.
+
+Font assets are Liberation Sans WOFF 1.0 from the PeachPDF v0.10.2 repository, distributed with their OFL notice. The renderer is BSD-3-Clause; see `wwwroot/licenses/` for accompanying notices. Portions of the font engine are based on the work of the FreeType Project (https://www.freetype.org/). All rights reserved.
+
+The export runs on the browser UI thread; complex documents can briefly block interaction. The renderer assemblies are initially bundled with the app; lazy-loading them is a follow-up optimization. HTML must be self-contained (inline CSS and data URI resources); this example does not enable remote resource fetching or script execution.
 
 ## License
 
-This project is licensed under the MIT License - see the LICENSE.md file for details
+MIT — see LICENSE.md.
+
+## Original project articles
+
+- https://medium.com/@lfilipecosta3/c-convert-your-resume-to-html-with-blazor-wasm-and-chatgpt-cb32c2eb5115
+- https://medium.com/@lfilipecosta3/c-converting-a-resume-to-html-with-blazor-wasm-and-chatgpt-pt-2-bdf7d0ea36e9
 
 ## Acknowledgments
 
-Inspiration, code snippets, etc.
-* [.NET Conf 2022](https://www.youtube.com/watch?v=SCJu7YPNtdQ)
-* [Chat GPT](https://openai.com/chatgpt/)
+The original CV was developed with the help of ChatGPT and .NET Conf 2022 inspiration.
