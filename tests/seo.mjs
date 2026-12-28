@@ -34,13 +34,24 @@ try {
     await context.close();
 
     const live = await browser.newPage();
+    const requests = [];
+    live.on('request', request => requests.push(request.url()));
     await live.goto(url);
+    await live.waitForLoadState('networkidle');
     await live.getByRole('button', { name: 'Download CV (PDF)' }).waitFor({ timeout: 120000 });
     assert.equal(await live.locator('h1').count(), 1);
-    assert.equal(await live.locator('.static-pdf').count(), 0);
+    assert.equal(await live.locator('.static-pdf').count(), 1);
+    assert.ok(!requests.some(request => request.includes('/_framework/')), 'no runtime on initial load');
     assert.equal((await live.locator('main').innerText()).replace(/\s+/g, ' ').trim(), staticText);
     assert.equal(await live.locator('link[rel="canonical"]').count(), 1);
-    console.log('SEO validated with JavaScript disabled and after WASM startup at the GitHub Pages subpath.');
+    const downloadPromise = live.waitForEvent('download', { timeout: 120000 });
+    await live.getByRole('button', { name: 'Download CV (PDF)' }).click();
+    assert.equal((await downloadPromise).suggestedFilename(), 'Luis-Filipe-Costa-Brochado-CV.pdf');
+    assert.equal(await live.locator('h1').count(), 1);
+    assert.equal((await live.locator('main').innerText()).replace(/\s+/g, ' ').trim(), staticText);
+    assert.equal(await live.locator('link[rel="canonical"]').count(), 1);
+    assert.ok(requests.some(request => request.includes('/curriculum-vitae/_framework/')));
+    console.log('SEO and on-demand PDF validated at the GitHub Pages subpath.');
 } finally {
     await browser.close();
 }

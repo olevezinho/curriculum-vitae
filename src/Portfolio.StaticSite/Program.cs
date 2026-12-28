@@ -102,7 +102,7 @@ static string Body()
         <h1>{{E(PortfolioData.Name)}}</h1>
         <p class="hero-role">{{E(PortfolioData.Role)}}<span class="hero-cursor" aria-hidden="true">_</span></p>
         <p class="hero-intro">{{E(PortfolioData.Intro)}}</p>
-        <div class="hero-actions"><span class="button button-primary static-pdf" role="status"><svg class="loading-progress" aria-hidden="true"><circle r="40%" cx="50%" cy="50%"></circle><circle r="40%" cx="50%" cy="50%"></circle></svg>Loading PDF export…</span>
+        <div class="hero-actions"><div id="pdf-island"><button type="button" class="button button-primary cv-download static-pdf" id="pdf-trigger"><svg class="loading-progress" aria-hidden="true"><circle r="40%" cx="50%" cy="50%"></circle><circle r="40%" cx="50%" cy="50%"></circle></svg><span>Download CV (PDF)</span></button><p id="pdf-startup-status" class="cv-download-status" role="status" hidden></p><div id="pdf-component"></div></div>
         <a class="button button-secondary" href="#experience">Explore experience</a>
         <a class="button button-secondary" href="#contact">Get in touch</a></div>
         </div></div></header>

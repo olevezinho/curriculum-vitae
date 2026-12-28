@@ -14,14 +14,26 @@
 }
 
 @code {
+    [Parameter] public bool AutoGenerate { get; set; }
+
     private bool busy;
     private string? status;
+
+    protected override async Task OnAfterRenderAsync(bool firstRender)
+    {
+        if (firstRender && AutoGenerate)
+        {
+            await DownloadAsync();
+            StateHasChanged();
+        }
+    }
 
     private async Task DownloadAsync()
     {
         if (busy) return;
         busy = true;
         status = "Generating your CV locally. This may take a moment.";
+        StateHasChanged();
         try
         {
             // Yield to the browser so progress is visible before PDF layout blocks the UI.
